@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
-"""One Line to Your Past Self Before That Trade.
+"""One Line to Your Past Self Before That Trade entry program.
 
-Writes the warning line to /output/entry.txt.
+Writes one original warning to /output/entry.txt: the line the
+entrant wishes they could send back to themselves at 2 a.m. before
+buying BONK. Specific numbers, no explanation, the laugh lands in
+the last few words.
 """
+
 import os
 
-ENTRY = "Don't buy it — it's up 40% because someone smarter is about to sell it to you."
+ENTRY = "Past me, put the phone down \u2014 that $500 of 'can't-miss' BONK at 2 a.m. is worth $31 by sunrise, and the chart is not coming back."
 
-# The sealed scorer accepts 1-280 chars of non-whitespace UTF-8; refuse
-# loudly rather than writing an entry the judge would list as invalid.
-assert 1 <= len(ENTRY) <= 280 and ENTRY.strip(), "entry fails the 1-280 char rule"
 
 def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(ENTRY + "\n")
-    print(f"wrote /output/entry.txt ({len(ENTRY)} chars)")
+        f.write(ENTRY)
+    print(ENTRY)
+    print("chars:", len(ENTRY))
+
 
 if __name__ == "__main__":
     main()
